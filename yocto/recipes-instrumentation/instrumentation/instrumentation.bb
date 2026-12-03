@@ -7,7 +7,7 @@ HOMEPAGE = "https://sequoia.example"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=faed9bcc3b178f3d68ef2a8a4f3ad0bc"
 
-SRC_URI = "git://github.com/soccentric-sequoia/Sequoia-Instrumentation.git;protocol=https;branch=develop"
+SRC_URI = "git://github.com/soccentric-sequoia/Sequoia-Instrumentation.git;protocol=https;branch=master"
 # Pinned, not AUTOREV. Two builds of the same release tag must produce the same
 # software, which is disqualifying to get wrong for an image with an OTA story:
 # a SWUpdate artifact built from a floating branch is not reproducible, so a
@@ -18,7 +18,7 @@ SRC_URI = "git://github.com/soccentric-sequoia/Sequoia-Instrumentation.git;proto
 # -- a release build must never silently float.
 # Held in its own variable: referencing SRCREV from inside SRCREV's own
 # expansion is self-referential and bitbake would recurse on it.
-INSTR_SRCREV ?= "602935a5b12d17ec6e9611651968e92e1e62a008"
+INSTR_SRCREV ?= "ad00c04b7cb254a78809c3c74a7d1ae49e3b0ac0"
 SRCREV = "${@d.getVar('AUTOREV') if d.getVar('SEQUOIA_DEV_BUILD') == '1' else d.getVar('INSTR_SRCREV')}"
 # One version for the whole suite (REQ §2). This used to read PV from
 # S/VERSION via a python expression: PV -> S -> WORKDIR -> PV (WORKDIR's own
