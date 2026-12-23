@@ -18,7 +18,7 @@ SRC_URI = "git://github.com/soccentric-sequoia/Sequoia-Instrumentation.git;proto
 # -- a release build must never silently float.
 # Held in its own variable: referencing SRCREV from inside SRCREV's own
 # expansion is self-referential and bitbake would recurse on it.
-INSTR_SRCREV ?= "ad00c04b7cb254a78809c3c74a7d1ae49e3b0ac0"
+INSTR_SRCREV ?= "68a3e150a5198899c843334fd64f1b9de8954264"
 SRCREV = "${@d.getVar('AUTOREV') if d.getVar('SEQUOIA_DEV_BUILD') == '1' else d.getVar('INSTR_SRCREV')}"
 # One version for the whole suite (REQ §2). This used to read PV from
 # S/VERSION via a python expression: PV -> S -> WORKDIR -> PV (WORKDIR's own
